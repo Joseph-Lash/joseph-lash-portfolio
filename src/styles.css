@@ -743,26 +743,29 @@ img { display: block; max-width: 100%; }
 .project-link { display: inline-block; padding-bottom: 3px; border-bottom: 1px solid currentColor; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
 
 @media (max-width: 800px) {
-  .home-stage { padding-block: 14px; }
-  .film-frame { padding: 60px 0; }
+  .home-stage { height: auto; min-height: 100svh; padding-block: 14px; overflow: visible; }
+  .film-frame { height: auto; min-height: calc(100svh - 28px); padding: 60px 0; }
   .film-frame::after { inset: 60px 0; }
   .film-edge--top, .film-edge--bottom { height: 60px; }
-  .film-frame__content { width: calc(100% - 44px); padding: 10px 22px 20px; }
+  .film-frame__content { width: calc(100% - 44px); height: auto; min-height: calc(100svh - 148px); padding: 18px 22px 28px; }
   .film-frame__content::before, .film-frame__content::after { width: 22px; }
-  .poster-gallery { grid-template-columns: repeat(3, minmax(0, min(280px, 72vw, calc(75svh - 187.5px)))); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; margin-inline: -22px; width: calc(100% + 44px); padding: 0 12vw 20px; gap: 20px; scrollbar-width: none; justify-content: start; }
-  .poster-gallery::-webkit-scrollbar { display: none; }
-  .poster-card { scroll-snap-align: center; }
+  .home-feature { position: relative; inset: auto; padding: 34px 0 26px; }
+  .poster-gallery { width: 100%; margin: 30px auto 0; grid-template-columns: minmax(0, min(300px, 76vw)); justify-content: center; gap: 28px; }
+  .poster-card { width: 100%; justify-self: center; }
+  .home-copyright { position: relative; inset: auto; margin-top: 10px; padding: 0 12px 8px; }
   .about-cinema-hero { height: calc(100svh - 66px); min-height: 540px; }
-  .about-bio-scene { min-height: 900px; padding: 42vh 20px 24px; align-items: end; }
+  .about-bio-scene { min-height: 900px; padding: 24px 20px; place-items: center; }
   .about-bio-scene .about-scene-shade { background: linear-gradient(to top, rgba(3,10,24,.94), rgba(3,10,24,.08) 72%); }
-  .about-bio-card { width: 100%; padding: 28px; }
+  .about-bio-card { width: 100%; margin-inline: auto; padding: 28px; justify-self: center; }
+  .about-bio-card, .about-resume-panel { text-align: center; }
   .about-bio-copy { font-size: clamp(18px, 4.8vw, 23px); }
   .about-photo-outro { min-height: 800px; padding: 24px 20px; }
   .about-connect-panel { padding: 38px 24px; }
-  .about-connect__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-resume-scene { min-height: 1080px; padding: 40vh 20px 24px; align-items: end; }
+  .about-connect__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center; }
+  .about-resume-scene { min-height: 1080px; padding: 24px 20px; place-items: center; }
   .about-resume-panels { grid-template-columns: 1fr; gap: 16px; }
-  .about-resume-panel { padding: 26px; }
+  .about-resume-panel { width: 100%; margin-inline: auto; padding: 26px; justify-self: center; }
+  .about-education-meta { justify-content: center; }
   .about-resume-panel dl > div { grid-template-columns: 1fr; gap: 6px; }
   .projects-hero { height: calc(82svh - 66px); min-height: 500px; }
   .projects-hero h1 { font-size: clamp(42px, 10vw, 68px); letter-spacing: .16em; }
@@ -771,13 +774,15 @@ img { display: block; max-width: 100%; }
   .project-entry > .project-entry__copy { width: 100%; padding: 28px; }
   .project-browser-frame, .project-entry:nth-child(even) .project-browser-frame { top: 29%; left: 50%; width: min(88vw, 680px); }
   .project-phone-stack { top: 29%; left: 50%; width: min(90vw, 650px); height: 45%; gap: 3px; }
-  .italy-chapter { min-height: max(760px, calc(100svh - 66px)); padding: 48vh 24px 28px; }
+  .italy-chapter { min-height: max(760px, calc(100svh - 66px)); padding: 28px 24px; place-items: center; }
   .italy-hero { height: calc(100svh - 66px); min-height: 540px; }
   .italy-chapter::after { inset: 10px; }
   .italy-masthead h1 { font-size: clamp(50px, 14vw, 92px); }
-  .italy-work-card { width: 100%; padding: 28px; }
+  .italy-work-card { width: 100%; margin-inline: auto; padding: 28px; justify-self: center; }
+  .italy-work-card { text-align: center; }
   .italy-work-card > header { grid-template-columns: 1fr; gap: 20px; }
-  .italy-work-card__meta { text-align: left; }
+  .italy-work-card__meta { text-align: center; }
+  .italy-work-card ul { padding-left: 0; text-align: center; }
 }
 
 @media (max-width: 1100px) and (min-width: 801px) {
@@ -802,7 +807,7 @@ img { display: block; max-width: 100%; }
   .home-stage { padding-block: 10px; }
   .film-frame { padding: 54px 0; }
   .film-frame::after { inset: 54px 0; }
-  .film-frame__content { width: calc(100% - 28px); padding: 10px 14px 18px; }
+  .film-frame__content { width: calc(100% - 28px); min-height: calc(100svh - 128px); padding: 16px 14px 24px; }
   .film-frame__content::before, .film-frame__content::after { width: 14px; }
   .film-edge--top, .film-edge--bottom { height: 54px; }
   .film-edge::before {
@@ -813,8 +818,9 @@ img { display: block; max-width: 100%; }
     background-position: -1px 0;
   }
   .film-edge--bottom::before { top: 6px; bottom: auto; }
-  .poster-gallery { margin-inline: -14px; width: calc(100% + 28px); grid-template-columns: repeat(3, minmax(0, min(210px, 74vw, calc(75svh - 172.5px)))); padding-inline: 13vw; }
-  .home-copyright { bottom: 5px; padding-inline: 12px; font-size: 7px; }
+  .home-feature { padding: 28px 0 20px; }
+  .poster-gallery { width: 100%; margin: 26px auto 0; grid-template-columns: minmax(0, min(248px, 76vw)); gap: 24px; }
+  .home-copyright { margin-top: 8px; padding: 0 8px 6px; font-size: 7px; }
   .feature-nav { height: auto; min-height: 62px; padding: max(10px, env(safe-area-inset-top)) 18px 10px; }
   .feature-nav a { min-height: 42px; display: inline-flex; align-items: center; font-size: 11px; }
   .destination-return { min-height: 150px; padding: 42px 18px; }
@@ -825,10 +831,10 @@ img { display: block; max-width: 100%; }
   .about-cinema-title { padding: 20px; }
   .about-cinema-title h1 { font-size: clamp(48px, 15vw, 68px); }
   .about-cinema-title p { line-height: 1.6; }
-  .about-bio-scene { min-height: 0; padding: 48vh 16px 20px; }
+  .about-bio-scene { min-height: 100svh; padding: 20px 16px; }
   .about-bio-card { padding: 24px 20px; }
   .about-bio-copy { font-size: clamp(17px, 4.8vw, 20px); line-height: 1.52; }
-  .about-resume-scene { min-height: 0; padding: 40vh 16px 20px; }
+  .about-resume-scene { min-height: 100svh; padding: 20px 16px; }
   .about-resume-panel { padding: 22px 20px; }
   .about-resume-panel h2 { font-size: clamp(30px, 10vw, 40px); }
   .about-resume-panel dd { overflow-wrap: anywhere; }
@@ -852,7 +858,7 @@ img { display: block; max-width: 100%; }
   .italy-hero { height: 76svh; min-height: 480px; }
   .italy-masthead { padding: 18px; }
   .italy-masthead h1 { max-width: 100%; font-size: clamp(32px, 9vw, 48px); letter-spacing: -.035em; }
-  .italy-chapter { min-height: 0; padding: 48vh 16px 22px; }
+  .italy-chapter { min-height: 100svh; padding: 22px 16px; }
   .italy-chapter::after { inset: 8px; }
   .italy-work-card { padding: 24px 20px; }
   .italy-work-card h2 { font-size: clamp(30px, 10vw, 42px); overflow-wrap: anywhere; }
@@ -863,7 +869,7 @@ img { display: block; max-width: 100%; }
   .identity-block h1 { font-size: 30px; letter-spacing: .08em; }
   .role { font-size: 8px; letter-spacing: .24em; }
   .kicker { padding-inline: 4px; font-size: 7px; line-height: 1.45; }
-  .poster-gallery { grid-template-columns: repeat(3, minmax(0, min(196px, 72vw, calc(75svh - 172.5px)))); }
+  .poster-gallery { grid-template-columns: minmax(0, min(220px, 74vw)); }
   .about-cinema-title p { font-size: 10px; letter-spacing: .12em; }
   .about-scene-label { font-size: 11px; }
   .italy-work-card__meta { min-width: 0; }
