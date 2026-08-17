@@ -7,7 +7,7 @@ import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 
 const pageTitles: Record<string, string> = {
-  "/": "Joseph Lash — Developer & Photographer",
+  "/": "Joseph Lash — Portfolio",
   "/about": "About — Joseph Lash",
   "/projects": "Projects — Joseph Lash",
   "/experience": "Experience — Joseph Lash",
