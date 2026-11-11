@@ -7,7 +7,7 @@ export default function HomePage() {
         <div className="film-edge film-edge--top" aria-hidden="true" />
         <div className="film-edge film-edge--bottom" aria-hidden="true" />
         <div className="film-frame__content">
-          <p className="kicker">Portfolio Updated as of August 17th, 2026</p>
+          <p className="kicker">Portfolio Updated as of November 11th, 2026</p>
           <div className="home-feature">
             <header className="identity-block">
               <h1>JOSEPH LASH</h1>
