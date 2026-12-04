@@ -30,6 +30,26 @@ export const posters: PortfolioPoster[] = [
   },
 ];
 
+export type PortfolioSection = {
+  id: "home" | "about" | "projects" | "experience";
+  title: string;
+  href: string;
+  image: string;
+  imageAlt: string;
+  poster: string;
+  posterAlt: string;
+  description: string;
+  metadata: string;
+  imagePosition: string;
+};
+
+export const portfolioSections: PortfolioSection[] = [
+  { id: "home", title: "Joseph Lash", href: "/", image: "/images/parallax/homepage-background.jpg", imageAlt: "Mountain landscape reflected in a lake, photographed by Joseph Lash", poster: "/images/posters/home-poster.jpg", posterAlt: "Home poster featuring a mountain lake photograph", description: "Photo taken in Grand Teton National Park", metadata: "Software Engineer • Developer • Photographer", imagePosition: "center 50%" },
+  { id: "about", title: "About", href: "/about", image: "/images/parallax/los-angeles.jpg", imageAlt: "Los Angeles skyline at blue hour, photographed by Joseph Lash", poster: "/images/posters/about-poster.jpg", posterAlt: "About poster featuring the Los Angeles skyline", description: "Photo taken from Griffith Observatory. Poster inspired by La La Land", metadata: "Education • Interests • Connect with Me", imagePosition: "center 53%" },
+  { id: "projects", title: "Projects", href: "/projects", image: "/images/parallax/projects-hero.jpg", imageAlt: "Stars over a dark landscape, photographed by Joseph Lash", poster: "/images/posters/experience-poster.jpg", posterAlt: "Projects poster featuring a star-filled night sky", description: "Photo taken at Swan Lake Flats in Yellowstone National Park", metadata: "Personal Projects • Apps • Websites", imagePosition: "center 50%" },
+  { id: "experience", title: "Experience", href: "/experience", image: "/images/experience/grand-canal-wide.jpg", imageAlt: "Venice's Grand Canal in warm evening light, photographed by Joseph Lash", poster: "/images/posters/experience-venice-poster.jpg", posterAlt: "Experience poster featuring Venice's Grand Canal", description: "Photo taken in Venice, Italy", metadata: "Internships • Work Experience • Development", imagePosition: "center 54%" },
+];
+
 export const experience = [
   {
     company: "OneHope",
