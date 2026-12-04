@@ -39,7 +39,10 @@ function HeroFeature({ section, infoOpen, onInfoToggle }: { section: PortfolioSe
         <h1 key={section.id}>{section.title}</h1>
         <p className="streaming-hero__description">{infoOpen ? section.description : section.metadata}</p>
         <div className="streaming-hero__actions">
-          <CurtainLink href={section.href} className="streaming-hero__button streaming-hero__button--primary"><span aria-hidden="true">▶</span> {section.id === "home" ? "Play Home" : `Play ${section.title}`}</CurtainLink>
+          <CurtainLink href={section.href} className="streaming-hero__button streaming-hero__button--primary">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M3 1.5v13L13 8z" fill="currentColor" /></svg>
+            {section.id === "home" ? "Play Home" : `Play ${section.title}`}
+          </CurtainLink>
           <button className="streaming-hero__button streaming-hero__button--secondary" type="button" aria-pressed={infoOpen} onClick={onInfoToggle}><span aria-hidden="true">ⓘ</span> {infoOpen ? "Less Info" : "More Info"}</button>
         </div>
       </div>

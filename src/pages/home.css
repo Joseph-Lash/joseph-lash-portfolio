@@ -61,7 +61,7 @@
 .streaming-hero__button:hover { transform: scale(1.025); }
 .streaming-hero__button--primary { color: #111; background: #f5f3ee; }
 .streaming-hero__button--primary:hover { background: #d8d6d1; }
-.streaming-hero__button--primary span { font-size: 15px; }
+.streaming-hero__button--primary svg { display: block; width: 16px; height: 16px; flex: none; }
 .streaming-hero__button--secondary { color: #fff; background: rgba(70,70,70,.78); }
 .streaming-hero__button--secondary:hover { background: rgba(95,95,95,.88); }
 .streaming-hero__button--secondary span { font-size: 21px; line-height: 1; }
