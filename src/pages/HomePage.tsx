@@ -74,6 +74,23 @@ export default function HomePage() {
   const [activeId, setActiveId] = useState<PortfolioSection["id"]>(defaultFeature.id);
   const [infoOpen, setInfoOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [displayFontsReady, setDisplayFontsReady] = useState(false);
+  useEffect(() => {
+    if (!document.fonts) {
+      setDisplayFontsReady(true);
+      return;
+    }
+    let active = true;
+    Promise.allSettled([
+      '400 100px "Bebas Neue"',
+      '700 100px "Yasashii Bold"',
+      '400 100px "GFS Didot"',
+      '400 100px "Italiana"',
+    ].map((font) => document.fonts.load(font))).then(() => {
+      if (active) setDisplayFontsReady(true);
+    });
+    return () => { active = false; };
+  }, []);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -86,7 +103,7 @@ export default function HomePage() {
     setInfoOpen(false);
   };
   return (
-    <main className="streaming-home">
+    <main className={`streaming-home${displayFontsReady ? " streaming-home--fonts-ready" : ""}`}>
       <StreamingNav scrolled={scrolled} />
       <HeroFeature section={activeSection} infoOpen={infoOpen} onInfoToggle={() => setInfoOpen((open) => !open)} />
       <MediaRow title="Top Picks for You" items={portfolioSections} activeId={activeId} onPreview={previewSection} />
