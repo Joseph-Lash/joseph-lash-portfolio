@@ -9,7 +9,7 @@ const defaultFeature = portfolioSections[0];
 function StreamingNav({ scrolled }: { scrolled: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <header className={`streaming-nav${scrolled ? " streaming-nav--scrolled" : ""}`}>
+    <header className={`streaming-nav${scrolled ? " streaming-nav--scrolled" : ""}${menuOpen ? " streaming-nav--menu-open" : ""}`}>
       <Link className="streaming-nav__brand" to="/" onClick={() => setMenuOpen(false)}>Joseph Lash</Link>
       <nav className={`streaming-nav__links${menuOpen ? " streaming-nav__links--open" : ""}`} aria-label="Main navigation">
         {portfolioSections.map((section) => (

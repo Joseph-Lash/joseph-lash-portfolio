@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Yasashii Bold";
+  src: url("/fonts/Yasashii-Bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
 .streaming-home {
   position: relative;
   height: 100svh;
@@ -54,7 +62,10 @@
 }
 .streaming-hero__content { position: absolute; top: clamp(100px, 13svh, 160px); left: clamp(24px, 6vw, 108px); width: min(780px, 59vw); }
 .streaming-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(62px, 7.2vw, 108px); font-weight: 500; letter-spacing: -.045em; line-height: .9; text-transform: uppercase; text-wrap: balance; overflow-wrap: normal; text-shadow: 0 8px 42px rgba(0,0,0,.35); }
-.streaming-hero[data-feature="home"] h1 { max-width: 580px; }
+.streaming-hero[data-feature="home"] h1 { max-width: 580px; font-family: "Bebas Neue", Impact, sans-serif; font-size: clamp(78px, 7.8vw, 116px); font-weight: 400; letter-spacing: .025em; line-height: .82; }
+.streaming-hero[data-feature="about"] h1 { color: #f4ed30; font-family: "Yasashii Bold", var(--font-serif); font-size: clamp(64px, 8vw, 118px); font-weight: 700; letter-spacing: -.015em; line-height: 1; }
+.streaming-hero[data-feature="projects"] h1 { font-family: "GFS Didot", Didot, var(--font-serif); font-size: clamp(62px, 7.1vw, 106px); font-weight: 400; letter-spacing: .045em; line-height: .95; }
+.streaming-hero[data-feature="experience"] h1 { color: #2c392c; font-family: "Italiana", "GFS Didot", var(--font-serif); font-size: clamp(54px, 5.8vw, 88px); font-weight: 400; letter-spacing: .015em; line-height: 1; }
 .streaming-hero__description { max-width: 540px; min-height: 3.1em; margin: 20px 0 22px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: #eeeae5; text-shadow: 0 2px 15px #000; }
 .streaming-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .streaming-hero__button { min-height: 49px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 4px; font: 600 15px var(--font-sans); cursor: pointer; transition: transform .2s ease, background .2s ease; }
@@ -88,10 +99,11 @@
 
 @media (max-width: 650px) {
   .streaming-nav, .streaming-nav--scrolled { height: 68px; padding-inline: 20px; justify-content: space-between; }
+  .streaming-nav--menu-open { background: #090909; }
   .streaming-nav__brand { font-size: 26px; }
   .streaming-nav__menu { width: 44px; height: 44px; padding: 11px 8px; display: grid; align-content: center; gap: 5px; border: 0; color: #fff; background: transparent; cursor: pointer; }
   .streaming-nav__menu span { height: 2px; background: currentColor; border-radius: 2px; }
-  .streaming-nav__links { position: absolute; top: 68px; left: 0; right: 0; padding: 12px 20px 20px; display: none; flex-direction: column; align-items: stretch; gap: 0; background: rgba(9,9,9,.98); border-bottom: 1px solid rgba(255,255,255,.15); }
+  .streaming-nav__links { position: absolute; top: 68px; left: 0; right: 0; padding: 12px 20px 20px; display: none; flex-direction: column; align-items: stretch; gap: 0; background: #090909; border-bottom: 1px solid rgba(255,255,255,.15); }
   .streaming-nav__links--open { display: flex; }
   .streaming-nav__link { min-height: 46px; display: flex; align-items: center; font-size: 16px; }
   .streaming-hero { height: 100%; }
@@ -99,10 +111,13 @@
   .streaming-hero__shade { background: linear-gradient(to top, #090909 0%, rgba(9,9,9,.94) 8%, rgba(9,9,9,.64) 37%, rgba(9,9,9,.13) 78%), linear-gradient(90deg, rgba(0,0,0,.45), transparent 80%); }
   .streaming-hero__content { top: clamp(86px, 16svh, 135px); left: 22px; width: calc(100% - 44px); }
   .streaming-hero h1 { font-size: clamp(48px, 12vw, 70px); }
-  .streaming-hero[data-feature="home"] h1 { max-width: 340px; }
+  .streaming-hero[data-feature="home"] h1 { max-width: 340px; font-size: clamp(72px, 19vw, 105px); }
+  .streaming-hero[data-feature="about"] h1 { font-size: clamp(55px, 14vw, 76px); }
+  .streaming-hero[data-feature="projects"] h1 { font-size: clamp(49px, 11vw, 70px); }
+  .streaming-hero[data-feature="experience"] h1 { font-size: clamp(42px, 9.2vw, 58px); }
   .streaming-hero__description { max-width: 420px; min-height: 3.3em; margin: 16px 0 18px; font-size: 15px; line-height: 1.4; }
   .streaming-hero__button { min-height: 46px; padding: 0 15px; font-size: 14px; }
-  .media-row { right: 0; bottom: 65px; left: 22px; }
+  .media-row { right: 0; bottom: 40px; left: 22px; }
   .media-row__heading { margin: 0 22px 12px 0; }
   .media-row__scroller { padding-right: 22px; }
   .media-card { flex-basis: clamp(112px, 23svh, 190px); }
@@ -121,7 +136,7 @@
 @media (max-width: 650px) and (max-height: 700px) {
   .streaming-hero h1 { font-size: clamp(44px, 12vw, 62px); }
   .streaming-hero__content { top: 85px; }
-  .media-row { bottom: 44px; }
+  .media-row { bottom: 36px; }
   .media-row__heading h2 { font-size: 17px; }
 }
 
@@ -136,6 +151,10 @@
   .streaming-hero h1 { font-size: clamp(54px, 6vw, 72px); }
   .media-card { flex-basis: clamp(96px, 17svh, 110px); }
   .media-row__heading h2 { font-size: 17px; }
+}
+
+@media (min-width: 651px) and (max-height: 700px) {
+  .streaming-hero[data-feature="home"] h1 { font-size: clamp(78px, 7vw, 100px); }
 }
 
 @media (min-width: 1200px) and (min-height: 700px) {
